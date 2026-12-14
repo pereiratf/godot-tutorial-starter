@@ -52,8 +52,8 @@ func _smoke_cena_principal() -> void:
 
 
 func t_cai_e_para_no_chao() -> void:
-	if not _tem_script(player):
-		return _pular("cai_e_para_no_chao (Player sem script)")
+	if not _tem_script(player) or player.get("Gravity") == null:
+		return _pular("cai_e_para_no_chao (Player sem gravidade)")
 	player.global_position = _spawn() + Vector3(0, 3, 0)
 	await _fisica(90)
 	_checar("cai e para no chão (y=%.2f)" % player.global_position.y,
