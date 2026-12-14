@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scenes/UI/Options.cs" id="1_optcs"]
+[ext_resource type="Script" path="res://Scenes/UI/RemapButton.cs" id="2_remap"]
 
 [node name="Options" type="Control"]
 layout_mode = 3
@@ -73,6 +74,42 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 
+[node name="PularTexto" type="Label" parent="Centro/Grade"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Pular"
+
+[node name="RemapPular" type="Button" parent="Centro/Grade"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+script = ExtResource("2_remap")
+Action = "jump"
+
+[node name="EsquerdaTexto" type="Label" parent="Centro/Grade"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Esquerda"
+
+[node name="RemapEsquerda" type="Button" parent="Centro/Grade"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+script = ExtResource("2_remap")
+Action = "move_left"
+
+[node name="DireitaTexto" type="Label" parent="Centro/Grade"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Direita"
+
+[node name="RemapDireita" type="Button" parent="Centro/Grade"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+script = ExtResource("2_remap")
+Action = "move_right"
+
 [node name="BackButton" type="Button" parent="Centro"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
@@ -83,3 +120,6 @@ text = "Voltar"
 [connection signal="value_changed" from="Centro/Grade/VolumeSlider" to="." method="OnMasterVolumeChanged"]
 [connection signal="toggled" from="Centro/Grade/FullscreenCheck" to="." method="OnFullscreenToggled"]
 [connection signal="pressed" from="Centro/BackButton" to="." method="OnBackPressed"]
+[connection signal="pressed" from="Centro/Grade/RemapPular" to="Centro/Grade/RemapPular" method="OnPressed"]
+[connection signal="pressed" from="Centro/Grade/RemapEsquerda" to="Centro/Grade/RemapEsquerda" method="OnPressed"]
+[connection signal="pressed" from="Centro/Grade/RemapDireita" to="Centro/Grade/RemapDireita" method="OnPressed"]
