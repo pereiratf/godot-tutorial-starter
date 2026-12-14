@@ -1,7 +1,29 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/floor_spikes_trap_2x2x1_red.gltf" id="1_j01au"]
+[ext_resource type="Script" path="res://Scenes/Props/Spikes.cs" id="2_spkcs"]
 
-[node name="EspinhosChao" type="Node3D" unique_id=1229763453]
+[sub_resource type="BoxShape3D" id="BoxShape3D_base"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_spk"]
+size = Vector3(1.8, 0.5, 1.8)
+
+[node name="EspinhosChao" type="Area3D" unique_id=1229763453]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_spkcs")
 
 [node name="Modelo" parent="." unique_id=332034844 instance=ExtResource("1_j01au")]
+
+[node name="Base" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Base"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_base")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_spk")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

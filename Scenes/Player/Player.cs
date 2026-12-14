@@ -6,6 +6,9 @@ public partial class Player : CharacterBody3D
     [Export] public float JumpForce = 11.5f; // velocidade inicial do pulo (~3,3 m de altura)
     [Export] public float Gravity = 20f;     // metros/segundo²; no 3D o Y aponta para CIMA
 
+    // Onde o Player reaparece depois de um dano (começa onde ele nasceu)
+    public Vector3 RespawnPosition;
+
     private Node3D _visual;
     private AnimationPlayer _anim;
     private Vector3 _velocity;
@@ -14,6 +17,19 @@ public partial class Player : CharacterBody3D
     {
         _visual = GetNode<Node3D>("Visual");
         _anim = GetNode<AnimationPlayer>("Visual/AnimationPlayer");
+        RespawnPosition = GlobalPosition;
+    }
+
+    // Chamado por quem machuca (espinhos, serras...)
+    public void TakeDamage()
+    {
+        Respawn();
+    }
+
+    public void Respawn()
+    {
+        GlobalPosition = RespawnPosition;
+        Velocity = Vector3.Zero;
     }
 
     public override void _PhysicsProcess(double delta)

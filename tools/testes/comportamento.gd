@@ -194,17 +194,21 @@ func t_espinho_renasce_no_checkpoint() -> void:
 	if espinhos.is_empty():
 		return _pular("espinho_renasce_no_checkpoint (sem Spikes.cs)")
 	var checkpoints := _com_script("Checkpoint.cs")
-	var alvo := _spawn()
+	var texto_cp := ""
 	if not checkpoints.is_empty():
 		var c: Node3D = checkpoints[0]
-		player.global_position = c.global_position
+		player.global_position = c.global_position + Vector3(0, 0.2, 0)
 		await _fisica(10)
-		alvo = player.get("RespawnPosition")
+		var rp: Vector3 = player.get("RespawnPosition")
+		texto_cp = "checkpoint guardado: %s; " % rp.snappedf(0.01)
+		if rp.distance_to(c.global_position) > 1.0:
+			return _checar("tocar na bandeira muda o RespawnPosition (%s)" % rp, false)
+	var alvo: Vector3 = player.get("RespawnPosition")
 	var vidas0 = _gm_get("Lives")
 	var e: Node3D = espinhos[0]
-	player.global_position = e.global_position + Vector3(0, 0.5, 0)
-	await _fisica(5)
-	var texto := "espinho faz renascer em %s (está em %s)" % [alvo, player.global_position.snappedf(0.01)]
+	player.global_position = e.global_position + Vector3(0, 1.6, 0)  # cai sobre as pontas
+	await _fisica(15)
+	var texto := texto_cp + "espinho faz renascer em %s (está em %s)" % [alvo.snappedf(0.01), player.global_position.snappedf(0.01)]
 	var ok := player.global_position.distance_to(alvo) < 0.6
 	if vidas0 != null:
 		texto += ", vidas %d -> %d" % [vidas0, _gm_get("Lives")]
