@@ -13,3 +13,6 @@ Thumbs.db
 
 # Capturas geradas pelas ferramentas do autor
 tools/capturas/
+
+# Jogo exportado (Aula 5.3)
+build/
