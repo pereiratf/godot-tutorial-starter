@@ -8,7 +8,7 @@ param(
     [switch]$Atual,
     [string]$Godot = $(if ($env:GODOT) { $env:GODOT } else { "C:\Users\felsk\Downloads\Godot_v4.8-stable_mono_win64\Godot_v4.8-stable_mono_win64_console.exe" })
 )
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"  # git/dotnet/godot escrevem progresso no stderr (no PS 5.1 isso viraria erro)
 $repo = (Resolve-Path "$PSScriptRoot\..\..").Path
 $testes = "$repo\tools\testes"
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "gabarito-testes"
@@ -37,7 +37,12 @@ if ($Atual) {
     Write-Host "== pasta atual"
     $resultados += Test-Pasta $repo "(atual)"
 } else {
-    if (-not $Tags) { $Tags = git -C $repo tag --list "aula-*" --sort=creatordate }
+    if (-not $Tags) {
+        # uma tag por commit (aula-X-fim e aula-Y-inicio costumam apontar para o mesmo), na ordem do histórico
+        $porCommit = @{}
+        foreach ($t in git -C $repo tag --list "aula-*") { $c = git -C $repo rev-parse "$t^{commit}"; if (-not $porCommit[$c]) { $porCommit[$c] = $t } elseif ($t -match '-c\d+$') { $porCommit[$c] = $t } }
+        $Tags = git -C $repo rev-list --reverse HEAD | Where-Object { $porCommit[$_] } | ForEach-Object { $porCommit[$_] }
+    }
     foreach ($tag in $Tags) {
         Write-Host "== $tag"
         $wt = Join-Path $tmp $tag

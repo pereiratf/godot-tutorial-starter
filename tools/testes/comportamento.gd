@@ -88,7 +88,7 @@ func t_pulo_alcanca_altura() -> void:
 		pico = maxf(pico, player.global_position.y)
 	_soltar("jump")
 	var h := pico - y0
-	_checar("pulo sobe entre 2,5 e 3,2 m (%.2f)" % h, h > 2.5 and h < 3.2)
+	_checar("pulo sobe entre 3,0 e 3,5 m (%.2f)" % h, h > 3.0 and h < 3.5)
 
 
 func t_z_fica_travado() -> void:
@@ -144,7 +144,7 @@ func t_animacoes_por_estado() -> void:
 	await _fisica(5)
 	var subindo := ap.current_animation
 	_soltar("jump")
-	await _fisica(30)
+	await _fisica(40)  # passa do ápice (~0,58 s)
 	var caindo := ap.current_animation
 	await _fisica(60)
 	var parado := ap.current_animation
