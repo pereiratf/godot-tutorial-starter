@@ -233,13 +233,13 @@ func _alturas() -> Dictionary:
 	h[8] = 1; h[9] = 1                     # degrau de 1 bloco
 	for x in range(10, 13): h[x] = 2       # degrau de 2
 	h[13] = -1; h[14] = -1                 # buraco de 2 (abismo: desafio de respawn)
-	for x in range(15, 26): h[x] = 0
-	for x in range(26, 30): h[x] = -1      # buraco de 4, com plataforma flutuante
-	for x in range(30, 42): h[x] = 1
+	for x in range(15, 24): h[x] = 0       # (plataforma alta em x=19: só com a mola, Módulo 04)
+	for x in range(24, 30): h[x] = -1      # vão de 6, com 2 blocos flutuantes no meio (pedras)
+	for x in range(30, 42): h[x] = 1       # (patamar opcional em x=37)
 	for x in range(42, 44): h[x] = 3       # paredão de 2 acima
 	for x in range(44, 56): h[x] = 0       # área da mola / plataforma alta
-	for x in range(56, 62): h[x] = -1      # vão de 6 (plataforma móvel, Módulo 04)
-	for x in range(62, 80): h[x] = 0       # reta final
+	for x in range(56, 63): h[x] = -1      # vão de 7: só com a plataforma móvel (Módulo 04)
+	for x in range(63, 80): h[x] = 0       # reta final
 	for x in range(80, 84): h[x] = 7       # parede da direita
 	return h
 
@@ -295,12 +295,16 @@ func _mapa() -> void:
 		for y in range(-4, h):
 			var item := 1 if (y == h - 1 and h >= 3 and x % 2 == 0) else 0
 			gm.set_cell_item(Vector3i(x, y, 0), item)
+	# Pedras flutuantes no meio do vão de 6 (só o bloco, sem nada embaixo)
+	for x in [26, 27]:
+		gm.set_cell_item(Vector3i(x, 0, 0), 0)
 
 	# Plataformas flutuantes (cenas instanciadas)
 	var plats := Node3D.new()
 	plats.name = "Plataformas"
 	_add(raiz, raiz, plats)
-	_instancia(raiz, plats, "plataforma_4x2", Vector3(28, 2, 0))
+	# Alturas pensadas para um pulo de ~3,3 m e cápsula de 1,3 m: dá para passar por baixo sem bater
+	_instancia(raiz, plats, "plataforma_4x2", Vector3(37, 3, 0))
 	_instancia(raiz, plats, "plataforma_4x2", Vector3(19, 3, 0))
 	_instancia(raiz, plats, "plataforma_6x2", Vector3(50, 6, 0))
 
