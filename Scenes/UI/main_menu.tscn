@@ -56,6 +56,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 26
 text = "Jogar"
 
+[node name="OptionsButton" type="Button" parent="Centro"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Opções"
+
 [node name="QuitButton" type="Button" parent="Centro"]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
@@ -63,4 +69,5 @@ theme_override_font_sizes/font_size = 26
 text = "Sair"
 
 [connection signal="pressed" from="Centro/PlayButton" to="." method="OnPlayPressed"]
+[connection signal="pressed" from="Centro/OptionsButton" to="." method="OnOptionsPressed"]
 [connection signal="pressed" from="Centro/QuitButton" to="." method="OnQuitPressed"]

@@ -14,6 +14,12 @@ public partial class MainMenu : Control
         GetTree().ChangeSceneToFile("res://Scenes/World/mapa_1.tscn");
     }
 
+    // Conectado ao signal pressed do botão Opções
+    private void OnOptionsPressed()
+    {
+        GetTree().ChangeSceneToFile("res://Scenes/UI/options.tscn");
+    }
+
     // Conectado ao signal pressed do botão Sair
     private void OnQuitPressed()
     {
