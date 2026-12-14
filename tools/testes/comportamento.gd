@@ -25,7 +25,7 @@ func _initialize() -> void:
 		"modelo_vira_para_a_direcao", "animacoes_por_estado", "camera_segue", "camera_respeita_limites",
 		"diamante_coletado", "espinho_renasce_no_checkpoint", "invencibilidade", "queda_no_buraco",
 		"mola_lanca_alto", "plataforma_movel_carrega", "hud_mostra_valores", "game_over_sem_vidas",
-		"chegada_da_vitoria", "pause_congela", "opcoes_salvam", "remap_troca_tecla",
+		"chegada_da_vitoria", "pause_congela", "opcoes_salvam", "settings_carrega", "remap_troca_tecla",
 	]
 	for nome in testes:
 		await _novo_mapa()
@@ -336,6 +336,25 @@ func t_opcoes_salvam() -> void:
 	_checar("opções gravam settings.cfg (volume %.1f dB)" % db, err == OK and absf(db - linear_to_db(0.5)) < 0.1)
 	tela.call("OnMasterVolumeChanged", 1.0)
 	tela.free()
+
+
+func t_settings_carrega() -> void:
+	var s := root.get_node_or_null("Settings")
+	if s == null:
+		return _pular("settings_carrega (sem autoload Settings)")
+	var bus := AudioServer.get_bus_index("Master")
+	var cfg := ConfigFile.new()
+	cfg.load("user://settings.cfg")
+	var original: float = cfg.get_value("audio", "master_db", 0.0)
+	cfg.set_value("audio", "master_db", -12.0)
+	cfg.save("user://settings.cfg")
+	AudioServer.set_bus_volume_db(bus, 0.0)
+	s.call("Load")
+	var lido := AudioServer.get_bus_volume_db(bus)
+	cfg.set_value("audio", "master_db", original)
+	cfg.save("user://settings.cfg")
+	AudioServer.set_bus_volume_db(bus, original)
+	_checar("Settings aplica o volume salvo (%.1f dB)" % lido, absf(lido + 12.0) < 0.01)
 
 
 func t_remap_troca_tecla() -> void:
