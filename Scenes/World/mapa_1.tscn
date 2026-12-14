@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Props/espinhos_chao.tscn" id="9_espc"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/bandeira.tscn" id="10_band"]
 [ext_resource type="Script" path="res://Scenes/World/KillZone.cs" id="11_kill"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/mola.tscn" id="12_mola"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
 size = Vector3(120, 2, 6)
@@ -146,6 +147,11 @@ script = ExtResource("11_kill")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="KillZone"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -7, 0)
 shape = SubResource("BoxShape3D_kill")
+
+[node name="Interativos" type="Node3D" parent="."]
+
+[node name="Mola2" parent="Interativos" instance=ExtResource("12_mola")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.5, 0, 0)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1784316438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)

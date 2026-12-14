@@ -1,7 +1,20 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/spring_pad_green.gltf" id="1_kejuc"]
+[ext_resource type="Script" path="res://Scenes/Props/SpringPad.cs" id="2_molcs"]
 
-[node name="Mola" type="Node3D" unique_id=910728249]
+[sub_resource type="BoxShape3D" id="BoxShape3D_mol"]
+size = Vector3(1.2, 0.6, 1.2)
+
+[node name="Mola" type="Area3D" unique_id=910728249]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_molcs")
 
 [node name="Modelo" parent="." unique_id=1179098097 instance=ExtResource("1_kejuc")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_mol")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

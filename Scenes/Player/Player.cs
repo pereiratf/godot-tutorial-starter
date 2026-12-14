@@ -37,6 +37,12 @@ public partial class Player : CharacterBody3D
         Respawn();
     }
 
+    // Impulso vindo de fora (mola). Grava direto no Velocity: o _PhysicsProcess relê no próximo quadro.
+    public void Bounce(float force)
+    {
+        Velocity = new Vector3(Velocity.X, force, 0);
+    }
+
     public void Respawn()
     {
         GlobalPosition = RespawnPosition;
