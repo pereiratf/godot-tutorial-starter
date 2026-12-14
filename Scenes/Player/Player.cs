@@ -2,8 +2,9 @@ using Godot;
 
 public partial class Player : CharacterBody3D
 {
-    [Export] public float Speed = 5f;    // metros/segundo
-    [Export] public float Gravity = 20f; // metros/segundo²; no 3D o Y aponta para CIMA
+    [Export] public float Speed = 5f;        // metros/segundo
+    [Export] public float JumpForce = 11.5f; // velocidade inicial do pulo (~3,3 m de altura)
+    [Export] public float Gravity = 20f;     // metros/segundo²; no 3D o Y aponta para CIMA
 
     private Vector3 _velocity;
 
@@ -18,6 +19,10 @@ public partial class Player : CharacterBody3D
         // 2. Movimento horizontal: -1 (esquerda) .. 1 (direita), só no eixo X
         float direction = Input.GetAxis("move_left", "move_right");
         _velocity.X = direction * Speed;
+
+        // 3. Pulo: só no instante em que a tecla desce, e só a partir do chão
+        if (Input.IsActionJustPressed("jump") && IsOnFloor())
+            _velocity.Y = JumpForce;
 
         Velocity = _velocity;  // grava de volta
         MoveAndSlide();        // move o corpo e resolve as colisões
