@@ -12,6 +12,9 @@ public partial class Player : CharacterBody3D
     // Logo depois de um dano, o Player fica invencível por um tempo (o Timer InvincibleTimer)
     public bool IsInvincible { get; set; }
 
+    // Sem vidas: o Player para de responder e toca a animação de morte
+    public bool IsDead { get; private set; }
+
     private Node3D _visual;
     private AnimationPlayer _anim;
     private Timer _invincibleTimer;
@@ -28,10 +31,16 @@ public partial class Player : CharacterBody3D
     // Chamado por quem machuca (espinhos, serras...)
     public void TakeDamage()
     {
-        if (IsInvincible)
-            return; // acabou de tomar dano: ignora
+        if (IsInvincible || IsDead)
+            return; // acabou de tomar dano (ou já morreu): ignora
 
         GameManager.Instance.LoseLife();
+        if (GameManager.Instance.Lives <= 0)
+        {
+            Die();
+            return;
+        }
+
         IsInvincible = true;
         _invincibleTimer.Start();
         _anim.Play("hurt");
@@ -44,8 +53,23 @@ public partial class Player : CharacterBody3D
         Velocity = new Vector3(Velocity.X, force, 0);
     }
 
+    // "async": o método pode esperar (await) sem travar o jogo
+    private async void Die()
+    {
+        IsDead = true;
+        _visual.Visible = true;
+        _anim.Play("death");
+
+        // Espera a animação (1,5 s) e só então troca de cena
+        await ToSignal(GetTree().CreateTimer(1.5), SceneTreeTimer.SignalName.Timeout);
+        if (IsInsideTree()) // a cena pode ter sido fechada nesse meio-tempo
+            GameManager.Instance.GameOver();
+    }
+
     public void Respawn()
     {
+        if (IsDead)
+            return;
         GlobalPosition = RespawnPosition;
         Velocity = Vector3.Zero;
     }
@@ -58,6 +82,9 @@ public partial class Player : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (IsDead)
+            return; // morto não anda, não pula, não cai
+
         _velocity = Velocity;  // relê o estado que o MoveAndSlide resolveu
 
         // 1. Gravidade só no ar: puxa o Y para baixo (negativo)

@@ -25,4 +25,18 @@ public partial class GameManager : Node
         Lives--;
         EmitSignal(SignalName.LivesChanged, Lives);
     }
+
+    // Chamado ao (re)começar uma partida
+    public void Reset()
+    {
+        Score = 0;
+        Lives = 3;
+        EmitSignal(SignalName.ScoreChanged, Score);
+        EmitSignal(SignalName.LivesChanged, Lives);
+    }
+
+    public void GameOver()
+    {
+        GetTree().ChangeSceneToFile("res://Scenes/UI/game_over.tscn");
+    }
 }
