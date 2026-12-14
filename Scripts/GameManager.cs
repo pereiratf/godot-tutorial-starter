@@ -37,11 +37,11 @@ public partial class GameManager : Node
 
     public void GameOver()
     {
-        GetTree().ChangeSceneToFile("res://Scenes/UI/game_over.tscn");
+        SceneTransition.Instance.ChangeScene("res://Scenes/UI/game_over.tscn");
     }
 
     public void Victory()
     {
-        GetTree().ChangeSceneToFile("res://Scenes/UI/vitoria.tscn");
+        SceneTransition.Instance.ChangeScene("res://Scenes/UI/vitoria.tscn");
     }
 }

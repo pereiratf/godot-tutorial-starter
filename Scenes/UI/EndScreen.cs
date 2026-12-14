@@ -13,6 +13,6 @@ public partial class EndScreen : Control
     private void OnRetryPressed()
     {
         GameManager.Instance.Reset();
-        GetTree().ChangeSceneToFile("res://Scenes/World/mapa_1.tscn");
+        SceneTransition.Instance.ChangeScene("res://Scenes/World/mapa_1.tscn");
     }
 }

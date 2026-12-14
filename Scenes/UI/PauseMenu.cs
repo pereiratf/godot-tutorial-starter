@@ -28,6 +28,6 @@ public partial class PauseMenu : CanvasLayer
     private void OnQuitToMenuPressed()
     {
         GetTree().Paused = false; // SEMPRE despause antes de trocar de cena
-        GetTree().ChangeSceneToFile("res://Scenes/UI/main_menu.tscn");
+        SceneTransition.Instance.ChangeScene("res://Scenes/UI/main_menu.tscn");
     }
 }

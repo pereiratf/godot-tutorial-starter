@@ -11,13 +11,13 @@ public partial class MainMenu : Control
     private void OnPlayPressed()
     {
         GameManager.Instance.Reset(); // partida nova: zera pontos e vidas
-        GetTree().ChangeSceneToFile("res://Scenes/World/mapa_1.tscn");
+        SceneTransition.Instance.ChangeScene("res://Scenes/World/mapa_1.tscn");
     }
 
     // Conectado ao signal pressed do botão Opções
     private void OnOptionsPressed()
     {
-        GetTree().ChangeSceneToFile("res://Scenes/UI/options.tscn");
+        SceneTransition.Instance.ChangeScene("res://Scenes/UI/options.tscn");
     }
 
     // Conectado ao signal pressed do botão Sair

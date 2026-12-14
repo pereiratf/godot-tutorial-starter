@@ -35,7 +35,7 @@ public partial class Options : Control
     // Signal "pressed" do botão Voltar
     private void OnBackPressed()
     {
-        GetTree().ChangeSceneToFile("res://Scenes/UI/main_menu.tscn");
+        SceneTransition.Instance.ChangeScene("res://Scenes/UI/main_menu.tscn");
     }
 
     private void Save()
