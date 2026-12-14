@@ -9,20 +9,31 @@ public partial class Player : CharacterBody3D
     // Onde o Player reaparece depois de um dano (começa onde ele nasceu)
     public Vector3 RespawnPosition;
 
+    // Logo depois de um dano, o Player fica invencível por um tempo (o Timer InvincibleTimer)
+    public bool IsInvincible { get; set; }
+
     private Node3D _visual;
     private AnimationPlayer _anim;
+    private Timer _invincibleTimer;
     private Vector3 _velocity;
 
     public override void _Ready()
     {
         _visual = GetNode<Node3D>("Visual");
         _anim = GetNode<AnimationPlayer>("Visual/AnimationPlayer");
+        _invincibleTimer = GetNode<Timer>("InvincibleTimer");
         RespawnPosition = GlobalPosition;
     }
 
     // Chamado por quem machuca (espinhos, serras...)
     public void TakeDamage()
     {
+        if (IsInvincible)
+            return; // acabou de tomar dano: ignora
+
+        IsInvincible = true;
+        _invincibleTimer.Start();
+        _anim.Play("hurt");
         Respawn();
     }
 
@@ -30,6 +41,12 @@ public partial class Player : CharacterBody3D
     {
         GlobalPosition = RespawnPosition;
         Velocity = Vector3.Zero;
+    }
+
+    // Conectado ao signal timeout do InvincibleTimer
+    private void OnInvincibleTimerTimeout()
+    {
+        IsInvincible = false;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -59,6 +76,13 @@ public partial class Player : CharacterBody3D
         // +90° olha para a direita (+X), -90° para a esquerda (-X).
         if (direction != 0)
             _visual.RotationDegrees = new Vector3(0, direction > 0 ? 90 : -90, 0);
+
+        // Invencível: o modelo pisca (some e aparece a cada 0,1 s)
+        _visual.Visible = !IsInvincible || Time.GetTicksMsec() / 100 % 2 == 0;
+
+        // Enquanto a animação de dano toca, ela tem prioridade
+        if (_anim.CurrentAnimation == "hurt")
+            return;
 
         // Uma animação por estado. Play() com a mesma animação não reinicia.
         if (IsOnFloor())

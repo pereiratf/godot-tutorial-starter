@@ -27,3 +27,9 @@ root_node = NodePath("../Manequim")
 libraries/ = ExtResource("2_xpcdj")
 playback_default_blend_time = 0.15
 autoplay = &"idle"
+
+[node name="InvincibleTimer" type="Timer" parent="."]
+wait_time = 1.0
+one_shot = true
+
+[connection signal="timeout" from="InvincibleTimer" to="." method="OnInvincibleTimerTimeout"]
