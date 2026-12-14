@@ -6,7 +6,13 @@ public partial class Player : CharacterBody3D
     [Export] public float JumpForce = 11.5f; // velocidade inicial do pulo (~3,3 m de altura)
     [Export] public float Gravity = 20f;     // metros/segundo²; no 3D o Y aponta para CIMA
 
+    private Node3D _visual;
     private Vector3 _velocity;
+
+    public override void _Ready()
+    {
+        _visual = GetNode<Node3D>("Visual");
+    }
 
     public override void _PhysicsProcess(double delta)
     {
@@ -26,5 +32,14 @@ public partial class Player : CharacterBody3D
 
         Velocity = _velocity;  // grava de volta
         MoveAndSlide();        // move o corpo e resolve as colisões
+        UpdateAnimations(direction);
+    }
+
+    private void UpdateAnimations(float direction)
+    {
+        // No 3D não existe FlipH: giramos o modelo em torno do Y.
+        // +90° olha para a direita (+X), -90° para a esquerda (-X).
+        if (direction != 0)
+            _visual.RotationDegrees = new Vector3(0, direction > 0 ? 90 : -90, 0);
     }
 }
