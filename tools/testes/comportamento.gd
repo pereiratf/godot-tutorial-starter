@@ -252,7 +252,8 @@ func t_mola_lanca_alto() -> void:
 
 
 func t_plataforma_movel_carrega() -> void:
-	var plat := mapa.find_child("PlataformaMovel*", true, false) as AnimatableBody3D
+	var corpos := mapa.find_children("*", "AnimatableBody3D", true, false)
+	var plat: AnimatableBody3D = corpos[0] if not corpos.is_empty() else null
 	if plat == null:
 		return _pular("plataforma_movel_carrega (sem AnimatableBody3D)")
 	player.global_position = plat.global_position + Vector3(0, 1.2, 0)

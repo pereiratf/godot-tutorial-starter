@@ -2,6 +2,42 @@
 
 [ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/platform_4x2x1_green.gltf" id="1_adjus"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_pm"]
+size = Vector3(4, 1, 2)
+
+[sub_resource type="Animation" id="Animation_vai"]
+resource_name = "vai_e_volta"
+length = 2.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Corpo:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pm"]
+_data = {
+&"vai_e_volta": SubResource("Animation_vai")
+}
+
 [node name="PlataformaMovel" type="Node3D" unique_id=755694041]
 
-[node name="Modelo" parent="." unique_id=1549241662 instance=ExtResource("1_adjus")]
+[node name="Corpo" type="AnimatableBody3D" parent="."]
+
+[node name="Modelo" parent="Corpo" unique_id=1549241662 instance=ExtResource("1_adjus")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Corpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_pm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_pm")
+autoplay = &"vai_e_volta"
+callback_mode_process = 0
