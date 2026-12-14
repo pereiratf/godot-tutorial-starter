@@ -7,11 +7,13 @@ public partial class Player : CharacterBody3D
     [Export] public float Gravity = 20f;     // metros/segundo²; no 3D o Y aponta para CIMA
 
     private Node3D _visual;
+    private AnimationPlayer _anim;
     private Vector3 _velocity;
 
     public override void _Ready()
     {
         _visual = GetNode<Node3D>("Visual");
+        _anim = GetNode<AnimationPlayer>("Visual/AnimationPlayer");
     }
 
     public override void _PhysicsProcess(double delta)
@@ -41,5 +43,11 @@ public partial class Player : CharacterBody3D
         // +90° olha para a direita (+X), -90° para a esquerda (-X).
         if (direction != 0)
             _visual.RotationDegrees = new Vector3(0, direction > 0 ? 90 : -90, 0);
+
+        // Uma animação por estado. Play() com a mesma animação não reinicia.
+        if (IsOnFloor())
+            _anim.Play(direction != 0 ? "run" : "idle");
+        else
+            _anim.Play(Velocity.Y > 0 ? "jump" : "fall");
     }
 }
