@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Props/plataforma_movel.tscn" id="13_pmov"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="14_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/chegada.tscn" id="15_cheg"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/pause_menu.tscn" id="16_pause"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
 size = Vector3(120, 2, 6)
@@ -176,5 +177,7 @@ Target = NodePath("../Player")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 0)
 
 [node name="Hud" parent="." instance=ExtResource("14_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("16_pause")]
 
 [connection signal="body_entered" from="KillZone" to="KillZone" method="OnBodyEntered"]
