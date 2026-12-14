@@ -1,8 +1,19 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/diamond_yellow.gltf" id="1_ho12p"]
+[ext_resource type="Script" path="res://Scenes/Props/Diamond.cs" id="2_dmdcs"]
 
-[node name="Diamante" type="Node3D" unique_id=1021809146]
+[sub_resource type="SphereShape3D" id="SphereShape3D_dmd"]
+radius = 0.5
+
+[node name="Diamante" type="Area3D" unique_id=1021809146]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_dmdcs")
 
 [node name="Modelo" parent="." unique_id=902007949 instance=ExtResource("1_ho12p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.49208865, -0.044095516)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("SphereShape3D_dmd")
