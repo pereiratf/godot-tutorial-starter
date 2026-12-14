@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Props/mola.tscn" id="12_mola"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/plataforma_movel.tscn" id="13_pmov"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="14_hud"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/chegada.tscn" id="15_cheg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
 size = Vector3(120, 2, 6)
@@ -170,6 +171,9 @@ current = true
 fov = 35.0
 script = ExtResource("7_camfw")
 Target = NodePath("../Player")
+
+[node name="Chegada" parent="." instance=ExtResource("15_cheg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76, 0, 0)
 
 [node name="Hud" parent="." instance=ExtResource("14_hud")]
 

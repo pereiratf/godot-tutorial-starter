@@ -39,4 +39,9 @@ public partial class GameManager : Node
     {
         GetTree().ChangeSceneToFile("res://Scenes/UI/game_over.tscn");
     }
+
+    public void Victory()
+    {
+        GetTree().ChangeSceneToFile("res://Scenes/UI/vitoria.tscn");
+    }
 }

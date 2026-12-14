@@ -15,6 +15,9 @@ public partial class Player : CharacterBody3D
     // Sem vidas: o Player para de responder e toca a animação de morte
     public bool IsDead { get; private set; }
 
+    // Chegou ao fim da fase: para de responder e comemora
+    public bool HasWon { get; private set; }
+
     private Node3D _visual;
     private AnimationPlayer _anim;
     private Timer _invincibleTimer;
@@ -66,6 +69,20 @@ public partial class Player : CharacterBody3D
             GameManager.Instance.GameOver();
     }
 
+    public async void Win()
+    {
+        if (HasWon || IsDead)
+            return;
+        HasWon = true;
+        _visual.Visible = true;
+        _visual.RotationDegrees = Vector3.Zero; // vira de frente para a câmera
+        _anim.Play("victory");
+
+        await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
+        if (IsInsideTree())
+            GameManager.Instance.Victory();
+    }
+
     public void Respawn()
     {
         if (IsDead)
@@ -82,8 +99,8 @@ public partial class Player : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (IsDead)
-            return; // morto não anda, não pula, não cai
+        if (IsDead || HasWon)
+            return; // fim de partida: o Player não responde mais
 
         _velocity = Velocity;  // relê o estado que o MoveAndSlide resolveu
 

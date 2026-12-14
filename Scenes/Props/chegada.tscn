@@ -1,8 +1,21 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/signage_finish.gltf" id="1_nv048"]
+[ext_resource type="Script" path="res://Scenes/Props/Goal.cs" id="2_goalcs"]
 
-[node name="Chegada" type="Node3D" unique_id=726641211]
+[sub_resource type="BoxShape3D" id="BoxShape3D_goal"]
+size = Vector3(1, 4, 3)
+
+[node name="Chegada" type="Area3D" unique_id=726641211]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_goalcs")
 
 [node name="Modelo" parent="." unique_id=1628199025 instance=ExtResource("1_nv048")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7683716e-07, 4.8557945e-07, -0.049999505)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_goal")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
