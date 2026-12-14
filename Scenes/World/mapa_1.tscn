@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Props/pilar.tscn" id="4_y5a18"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/pilar_baixo.tscn" id="5_vkdfx"]
 [ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="6_3vnvn"]
+[ext_resource type="Script" path="res://Scenes/World/CameraFollow.cs" id="7_camfw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a8h0w"]
 ground_bottom_color = Color(0.55, 0.65, 0.78, 1)
@@ -82,7 +83,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 [node name="Player" parent="." unique_id=1986994003 instance=ExtResource("6_3vnvn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=914546577]
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("Target") unique_id=914546577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.5, 18)
 current = true
 fov = 35.0
+script = ExtResource("7_camfw")
+Target = NodePath("../Player")
