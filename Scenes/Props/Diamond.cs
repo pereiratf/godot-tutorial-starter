@@ -16,7 +16,7 @@ public partial class Diamond : Area3D
         // Só o Player coleta: qualquer outro corpo que encostar é ignorado
         if (body.IsInGroup("player"))
         {
-            // (No Módulo 05: somar pontos no HUD aqui)
+            GameManager.Instance.AddScore(1);
             QueueFree(); // remove o diamante da cena
         }
     }

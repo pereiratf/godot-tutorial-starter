@@ -31,6 +31,7 @@ public partial class Player : CharacterBody3D
         if (IsInvincible)
             return; // acabou de tomar dano: ignora
 
+        GameManager.Instance.LoseLife();
         IsInvincible = true;
         _invincibleTimer.Start();
         _anim.Play("hurt");
