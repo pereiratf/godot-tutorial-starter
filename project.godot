@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Plataforma"
-run/main_scene="res://Scenes/World/mapa_1.tscn"
+run/main_scene="res://Scenes/UI/main_menu.tscn"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
