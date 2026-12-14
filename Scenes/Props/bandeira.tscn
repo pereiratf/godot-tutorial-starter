@@ -1,8 +1,21 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/flag_A_green.gltf" id="1_4rt37"]
+[ext_resource type="Script" path="res://Scenes/Props/Checkpoint.cs" id="2_chkcs"]
 
-[node name="Bandeira" type="Node3D" unique_id=999755156]
+[sub_resource type="BoxShape3D" id="BoxShape3D_chk"]
+size = Vector3(1.2, 2.5, 1.5)
+
+[node name="Bandeira" type="Area3D" unique_id=999755156]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_chkcs")
 
 [node name="Modelo" parent="." unique_id=713990563 instance=ExtResource("1_4rt37")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7252903e-08, 0.5115731)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("BoxShape3D_chk")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

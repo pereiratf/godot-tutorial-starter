@@ -9,6 +9,11 @@
 [ext_resource type="Script" path="res://Scenes/World/CameraFollow.cs" id="7_camfw"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/diamante.tscn" id="8_diam"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/espinhos_chao.tscn" id="9_espc"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/bandeira.tscn" id="10_band"]
+[ext_resource type="Script" path="res://Scenes/World/KillZone.cs" id="11_kill"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
+size = Vector3(120, 2, 6)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a8h0w"]
 ground_bottom_color = Color(0.55, 0.65, 0.78, 1)
@@ -125,6 +130,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 1, 0)
 [node name="EspinhosChao2" parent="Perigos" instance=ExtResource("9_espc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, 0)
 
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Bandeira1" parent="Checkpoints" instance=ExtResource("10_band")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 1, 0)
+
+[node name="Bandeira2" parent="Checkpoints" instance=ExtResource("10_band")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 0)
+
+[node name="KillZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("11_kill")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KillZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, -7, 0)
+shape = SubResource("BoxShape3D_kill")
+
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1784316438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
@@ -137,3 +159,5 @@ current = true
 fov = 35.0
 script = ExtResource("7_camfw")
 Target = NodePath("../Player")
+
+[connection signal="body_entered" from="KillZone" to="KillZone" method="OnBodyEntered"]
