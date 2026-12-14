@@ -24,7 +24,7 @@ func _initialize() -> void:
 		"cai_e_para_no_chao", "anda_para_os_lados", "pulo_alcanca_altura", "z_fica_travado",
 		"modelo_vira_para_a_direcao", "animacoes_por_estado", "camera_segue", "camera_respeita_limites",
 		"diamante_coletado", "espinho_renasce_no_checkpoint", "invencibilidade", "queda_no_buraco",
-		"mola_lanca_alto", "plataforma_movel_carrega", "hud_mostra_valores", "game_over_sem_vidas",
+		"mola_lanca_alto", "fase_pulo_do_buraco", "fase_mola_ate_plataforma_alta", "plataforma_movel_carrega", "hud_mostra_valores", "game_over_sem_vidas",
 		"chegada_da_vitoria", "pause_congela", "opcoes_salvam", "settings_carrega", "remap_troca_tecla",
 	]
 	for nome in testes:
@@ -249,6 +249,40 @@ func t_mola_lanca_alto() -> void:
 		await physics_frame
 		pico = maxf(pico, player.global_position.y - m.global_position.y)
 	_checar("mola lança acima de 6 m (%.2f)" % pico, pico > 6.0)
+
+
+# Level design: pular o 1º buraco (degrau x=10..12 -> chão x>=15) segurando "direita" não bate em nada
+func t_fase_pulo_do_buraco() -> void:
+	if not _tem_acao("jump"):
+		return _pular("fase_pulo_do_buraco")
+	player.global_position = Vector3(11.5, 2, 0)
+	await _fisica(10)
+	_apertar("move_right")
+	await _fisica(6)
+	_apertar("jump")
+	await _fisica(100)
+	_soltar("jump")
+	_soltar("move_right")
+	var p := player.global_position
+	_checar("pulo do 1º buraco chega do outro lado (x=%.1f, y=%.1f)" % [p.x, p.y], p.x > 15.5 and p.y > -0.1 and player.is_on_floor())
+
+
+# Level design: mola + "direita" segurada desde o início pousa em cima da plataforma alta (topo y=7)
+func t_fase_mola_ate_plataforma_alta() -> void:
+	var molas := _com_script("SpringPad.cs")
+	if molas.is_empty():
+		return _pular("fase_mola_ate_plataforma_alta")
+	var m: Node3D = molas[molas.size() - 1]  # a mola da plataforma alta (a última)
+	player.global_position = m.global_position + Vector3(-1.2, 0.05, 0)  # no chão, à esquerda da mola
+	await _fisica(5)
+	_apertar("move_right")  # anda até a mola e continua segurando
+	for i in 120:
+		await physics_frame
+		if player.global_position.x > 53.0:  # passou do meio da plataforma: solta
+			_soltar("move_right")
+	_soltar("move_right")
+	var p := player.global_position
+	_checar("mola leva ao topo da plataforma alta (x=%.1f, y=%.2f)" % [p.x, p.y], absf(p.y - 7.0) < 0.1 and player.is_on_floor())
 
 
 func t_plataforma_movel_carrega() -> void:
