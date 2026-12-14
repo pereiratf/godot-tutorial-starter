@@ -278,7 +278,9 @@ func t_hud_mostra_valores() -> void:
 	var textos := []
 	for l in hud.find_children("*", "Label", true, false):
 		textos.append(l.text)
-	_checar("HUD mostra vidas e diamantes %s" % [textos], "2" in " ".join(textos) and "3" in " ".join(textos))
+	var junto := " ".join(textos)
+	_checar("HUD mostra vidas (%d) e diamantes (%d): %s" % [_gm_get("Lives"), _gm_get("Score"), textos],
+		str(_gm_get("Lives")) in junto and str(_gm_get("Score")) in junto)
 
 
 func t_game_over_sem_vidas() -> void:

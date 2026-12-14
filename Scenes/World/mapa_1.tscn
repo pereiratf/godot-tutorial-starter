@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://Scenes/World/KillZone.cs" id="11_kill"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/mola.tscn" id="12_mola"]
 [ext_resource type="PackedScene" path="res://Scenes/Props/plataforma_movel.tscn" id="13_pmov"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="14_hud"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kill"]
 size = Vector3(120, 2, 6)
@@ -169,5 +170,7 @@ current = true
 fov = 35.0
 script = ExtResource("7_camfw")
 Target = NodePath("../Player")
+
+[node name="Hud" parent="." instance=ExtResource("14_hud")]
 
 [connection signal="body_entered" from="KillZone" to="KillZone" method="OnBodyEntered"]
