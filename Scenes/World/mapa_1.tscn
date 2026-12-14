@@ -77,6 +77,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, -4, -5)
 [node name="Pilar2" parent="Cenario" unique_id=1378773657 instance=ExtResource("4_y5a18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, -4, -5)
 
+[node name="PilarBaixo2" parent="Cenario" instance=ExtResource("5_vkdfx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -4, -6)
+
+[node name="Pilar3" parent="Cenario" instance=ExtResource("4_y5a18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, -4, -7)
+
+[node name="PilarBaixo3" parent="Cenario" instance=ExtResource("5_vkdfx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, -4, -5)
+
+[node name="Pilar4" parent="Cenario" instance=ExtResource("4_y5a18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, -4, -6)
+
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1784316438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
