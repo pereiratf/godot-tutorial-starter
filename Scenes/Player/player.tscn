@@ -8,7 +8,7 @@
 radius = 0.25
 height = 1.3
 
-[node name="Player" type="CharacterBody3D" unique_id=1456370170]
+[node name="Player" type="CharacterBody3D" groups=["player"] unique_id=1456370170]
 collision_layer = 2
 axis_lock_linear_z = true
 script = ExtResource("3_plcs")

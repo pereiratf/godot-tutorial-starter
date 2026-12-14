@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Props/pilar_baixo.tscn" id="5_vkdfx"]
 [ext_resource type="PackedScene" path="res://Scenes/Player/player.tscn" id="6_3vnvn"]
 [ext_resource type="Script" path="res://Scenes/World/CameraFollow.cs" id="7_camfw"]
+[ext_resource type="PackedScene" path="res://Scenes/Props/diamante.tscn" id="8_diam"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a8h0w"]
 ground_bottom_color = Color(0.55, 0.65, 0.78, 1)
@@ -88,6 +89,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, -4, -5)
 
 [node name="Pilar4" parent="Cenario" instance=ExtResource("4_y5a18")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, -4, -6)
+
+[node name="Diamantes" type="Node3D" parent="."]
+
+[node name="Diamante1" parent="Diamantes" instance=ExtResource("8_diam")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.4, 0)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1784316438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
