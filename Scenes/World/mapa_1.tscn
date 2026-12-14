@@ -50,10 +50,10 @@ data = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 3, 0)
 
 [node name="Plataforma4x22" parent="Plataformas" unique_id=1482636803 instance=ExtResource("2_em4qv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2, 0)
 
 [node name="Plataforma6x21" parent="Plataformas" unique_id=801541433 instance=ExtResource("3_p7t85")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.5, 6, 0)
 
 [node name="Cenario" type="Node3D" parent="." unique_id=460037304]
 

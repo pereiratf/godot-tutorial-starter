@@ -233,7 +233,7 @@ func _alturas() -> Dictionary:
 	h[8] = 1; h[9] = 1                     # degrau de 1 bloco
 	for x in range(10, 13): h[x] = 2       # degrau de 2
 	h[13] = -1; h[14] = -1                 # buraco de 2 (abismo: desafio de respawn)
-	for x in range(15, 24): h[x] = 0       # (plataforma alta em x=19: só com a mola, Módulo 04)
+	for x in range(15, 24): h[x] = 0       # (plataforma em x=20: o arco do pulo do buraco pousa nela)
 	for x in range(24, 30): h[x] = -1      # vão de 6, com 2 blocos flutuantes no meio (pedras)
 	for x in range(30, 42): h[x] = 1       # (patamar opcional em x=37)
 	for x in range(42, 44): h[x] = 3       # paredão de 2 acima
@@ -305,8 +305,8 @@ func _mapa() -> void:
 	_add(raiz, raiz, plats)
 	# Alturas pensadas para um pulo de ~3,3 m e cápsula de 1,3 m: dá para passar por baixo sem bater
 	_instancia(raiz, plats, "plataforma_4x2", Vector3(37, 3, 0))
-	_instancia(raiz, plats, "plataforma_4x2", Vector3(19, 3, 0))
-	_instancia(raiz, plats, "plataforma_6x2", Vector3(50, 6, 0))
+	_instancia(raiz, plats, "plataforma_4x2", Vector3(20, 2, 0))
+	_instancia(raiz, plats, "plataforma_6x2", Vector3(52.5, 6, 0))
 
 	# Cenário de fundo (só visual, Z negativo): torres de blocos sem colisão + pilares
 	var cen := Node3D.new()
