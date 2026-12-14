@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/spikeblock_up_red.gltf" id="1_uxscs"]
+
+[node name="Espinhos" type="Node3D" unique_id=880448750]
+
+[node name="Modelo" parent="." unique_id=480127062 instance=ExtResource("1_uxscs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

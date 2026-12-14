@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/heart_yellow.gltf" id="1_v3ko1"]
+
+[node name="Coracao" type="Node3D" unique_id=2019394710]
+
+[node name="Modelo" parent="." unique_id=1258866559 instance=ExtResource("1_v3ko1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37085396, 0)

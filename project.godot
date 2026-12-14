@@ -10,24 +10,25 @@ config_version=5
 
 [application]
 
-config/name="base-project"
-config/features=PackedStringArray("4.7", "C#", "Mobile")
+config/name="Plataforma"
+run/main_scene="res://Scenes/World/mapa_1.tscn"
+config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
 
 [dotnet]
 
-project/assembly_name="SunnyLand"
+project/assembly_name="Plataforma"
 
 [layer_names]
 
-2d_physics/layer_1="environment"
+3d_physics/layer_1="environment"
+3d_physics/layer_2="player"
 
 [physics]
 
 3d/physics_engine="Jolt Physics"
-
-[rendering]
-
-textures/canvas_textures/default_texture_filter=0
-rendering_device/driver.windows="d3d12"
-renderer/rendering_method="mobile"

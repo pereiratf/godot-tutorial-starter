@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/barrier_2x1x2_green.gltf" id="1_l4wlv"]
+
+[node name="Barreira" type="Node3D" unique_id=349550383]
+
+[node name="Modelo" parent="." unique_id=1733692234 instance=ExtResource("1_l4wlv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.9604645e-08)

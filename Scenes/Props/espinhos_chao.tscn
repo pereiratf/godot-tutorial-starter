@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/floor_spikes_trap_2x2x1_red.gltf" id="1_j01au"]
+
+[node name="EspinhosChao" type="Node3D" unique_id=1229763453]
+
+[node name="Modelo" parent="." unique_id=332034844 instance=ExtResource("1_j01au")]

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/flag_A_green.gltf" id="1_4rt37"]
+
+[node name="Bandeira" type="Node3D" unique_id=999755156]
+
+[node name="Modelo" parent="." unique_id=713990563 instance=ExtResource("1_4rt37")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7252903e-08, 0.5115731)

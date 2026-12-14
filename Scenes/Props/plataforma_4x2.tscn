@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/platform_4x2x1_blue.gltf" id="1_u8f0j"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5vcc7"]
+size = Vector3(4, 1, 2.0000002)
+
+[node name="Plataforma4x2" type="StaticBody3D" unique_id=1123926338]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=711997666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_5vcc7")
+
+[node name="Modelo" parent="." unique_id=1861871618 instance=ExtResource("1_u8f0j")]

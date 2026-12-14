@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/spring_pad_green.gltf" id="1_kejuc"]
+
+[node name="Mola" type="Node3D" unique_id=910728249]
+
+[node name="Modelo" parent="." unique_id=1179098097 instance=ExtResource("1_kejuc")]

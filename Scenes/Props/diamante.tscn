@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/diamond_yellow.gltf" id="1_ho12p"]
+
+[node name="Diamante" type="Node3D" unique_id=1021809146]
+
+[node name="Modelo" parent="." unique_id=902007949 instance=ExtResource("1_ho12p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9604645e-08, 0.49208865, -0.044095516)

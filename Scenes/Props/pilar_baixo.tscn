@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/pillar_2x2x4.gltf" id="1_tr1pi"]
+
+[node name="PilarBaixo" type="Node3D" unique_id=1120309991]
+
+[node name="Modelo" parent="." unique_id=1441514379 instance=ExtResource("1_tr1pi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.4505806e-08, 0)

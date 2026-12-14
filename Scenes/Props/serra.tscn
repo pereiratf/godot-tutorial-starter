@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/saw_trap_red.gltf" id="1_lqd5l"]
+
+[node name="Serra" type="Node3D" unique_id=256297464]
+
+[node name="Modelo" parent="." unique_id=137217603 instance=ExtResource("1_lqd5l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3841858e-07, 1, -1.4305115e-06)

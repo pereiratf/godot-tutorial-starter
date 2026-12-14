@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/star_yellow.gltf" id="1_hn520"]
+
+[node name="Estrela" type="Node3D" unique_id=878640480]
+
+[node name="Modelo" parent="." unique_id=1094428929 instance=ExtResource("1_hn520")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4957589, -8.1956387e-07)

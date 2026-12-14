@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/platform_4x2x1_green.gltf" id="1_adjus"]
+
+[node name="PlataformaMovel" type="Node3D" unique_id=755694041]
+
+[node name="Modelo" parent="." unique_id=1549241662 instance=ExtResource("1_adjus")]

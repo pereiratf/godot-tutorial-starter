@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/KayKit/Personagem/mannequin_texture_laranja.png" id="1_4kq66"]
+
+[resource]
+resource_name = "Character_Material"
+albedo_texture = ExtResource("1_4kq66")
+roughness = 0.3
+metadata/_gltf_primary_texture_coord = 0

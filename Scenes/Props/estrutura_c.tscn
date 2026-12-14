@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/KayKit/Plataforma/structure_C.gltf" id="1_h6ikv"]
+
+[node name="EstruturaC" type="Node3D" unique_id=1368611515]
+
+[node name="Modelo" parent="." unique_id=630080161 instance=ExtResource("1_h6ikv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-07, 0, 5.9604645e-08)

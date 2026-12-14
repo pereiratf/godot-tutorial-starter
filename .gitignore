@@ -10,3 +10,6 @@ obj/
 # OS junk
 .DS_Store
 Thumbs.db
+
+# Capturas geradas pelas ferramentas do autor
+tools/capturas/
